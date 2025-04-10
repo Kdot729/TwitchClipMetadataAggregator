@@ -1,0 +1,51 @@
+# User-specific files
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp
+
+# Windows Installer files (for GAC, etc.)
+*.gch
+*.pdb
+*.dbmdl
+
+# Windows Installer Log files
+*.log
+
+# .NET build directories
+bin/
+obj/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Rider project files
+.idea/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+Properties/launchSettings.json
+
+# Ignore user-secrets
+secrets.json
+
+# Ignore environment-specific config
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
