@@ -6,6 +6,7 @@ using TwitchClipOrganizer.Configurations;
 using TwitchClipOrganizer.Models;
 using TwitchClipOrganizer.Repositories;
 using TwitchClipOrganizer.Services;
+using TwitchClipOrganizer.Services.TwitchClipOrganizer.Services;
 
 namespace TwitchClipOrganizer
 {
@@ -26,6 +27,7 @@ namespace TwitchClipOrganizer
             builder.Services.AddScoped<TwitchDtoRetriever>();
             builder.Services.AddScoped<TwitchVodCreatedAtRetriever>();
             builder.Services.AddScoped<TwitchVodSegmentRetriever>();
+            builder.Services.AddScoped<ClipMetadataService>();
             builder.Services.AddScoped<ClipMetadataInsertion>();
 
             builder.Services.AddControllers();
