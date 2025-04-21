@@ -25,6 +25,6 @@ namespace TwitchClipOrganizer.Models
 
         [BsonElement("vod_created_at")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
-        public required DateTime VodCreatedAt { get; set; }
+        public DateTime? VodCreatedAt { get; set; }
     }
 }
