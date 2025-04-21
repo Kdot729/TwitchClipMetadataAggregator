@@ -20,7 +20,9 @@ namespace TwitchClipOrganizer
             builder.Services.Configure<InternalApiConfig>(builder.Configuration.GetSection("InternalApiConfig"));
 
             builder.Services.AddSingleton<MongoClientProvider>();
-            builder.Services.AddSingleton<DocumentExistenceChecker<ClipMetadataModel>>();
+            builder.Services.AddSingleton<CreatedAtIndexManager<ClipMetadataModel>>();
+            builder.Services.
+            AddSingleton<DocumentExistenceChecker<ClipMetadataModel>>();
 
             builder.Services.AddHttpClient();
             builder.Services.AddScoped<HttpResponseReader>();
@@ -33,6 +35,13 @@ namespace TwitchClipOrganizer
             builder.Services.AddControllers();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var indexer = scope.ServiceProvider
+                            .GetRequiredService<CreatedAtIndexManager<ClipMetadataModel>>();
+                await indexer.EnsureCreatedAtIndexAsync("vod_created_at", "vodCreatedAt_index");
+            }
 
             app.UseHttpsRedirection();
             app.MapControllers();
