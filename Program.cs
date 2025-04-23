@@ -31,6 +31,7 @@ namespace TwitchClipOrganizer
             builder.Services.AddScoped<TwitchVodSegmentRetriever>();
             builder.Services.AddScoped<ClipMetadataService>();
             builder.Services.AddScoped<ClipMetadataInsertion>();
+            builder.Services.AddScoped<AggregatedClipRepository>();
 
             builder.Services.AddControllers();
 
