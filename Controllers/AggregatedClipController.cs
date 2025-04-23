@@ -1,6 +1,7 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Twitch.Shared.Controllers;
+using TwitchClipOrganizer.Dtos;
 using TwitchClipOrganizer.Repositories;
 
 namespace TwitchClipOrganizer.Controllers
@@ -10,23 +11,25 @@ namespace TwitchClipOrganizer.Controllers
         private readonly AggregatedClipRepository _aggregatedClipRepository = aggregatedClipRepository;
 
         [HttpGet("clips/aggregate")]
-        public async Task<IActionResult> AggregateClips([FromQuery] string? startDate, [FromQuery] string? endDate)
+        public async Task<IActionResult> AggregateClipsPaginated(
+        [FromQuery] string? startDate, [FromQuery] string? endDate,
+        [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
             var startResult = EnsureDateFormat(startDate);
-            if (startResult.Result is BadRequestObjectResult badStartDate)
-                return badStartDate;
+            if (startResult.Result is BadRequestObjectResult badStart)
+                return badStart;
 
             var endResult = EnsureDateFormat(endDate);
-            if (endResult.Result is BadRequestObjectResult badEndDate)
-                return badEndDate;
+            if (endResult.Result is BadRequestObjectResult badEnd)
+                return badEnd;
 
-            DateTime? filterStart = startResult.Value;
-            DateTime? filterEnd = endResult.Value;
+            List<AggregatedClipDto> results = await _aggregatedClipRepository
+                .GetClipsGroupedByDatePaginatedAsync(startResult.Value, endResult.Value, page, pageSize);
 
-            var result = await _aggregatedClipRepository
-                .GetClipsGroupedByDateAsync(filterStart, filterEnd);
+            if (results.Count == 0)
+                return NotFound("No clips found for the specified date range and page.");
 
-            return Ok(result);
+            return Ok(results);
         }
 
         private static ActionResult<DateTime?> EnsureDateFormat(string? date)

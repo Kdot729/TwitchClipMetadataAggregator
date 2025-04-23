@@ -3,6 +3,7 @@ using MongoDB.Bson;
 using MongoDB.Driver;
 using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
+using Twitch.Shared.Utilities;
 using TwitchClipOrganizer.Dtos;
 using TwitchClipOrganizer.Models;
 
@@ -25,23 +26,36 @@ namespace TwitchClipOrganizer.Repositories
         private readonly string _videoId = "video_id";
         private readonly string _data = "data";
 
-        public async Task<List<AggregatedClipDto>> GetClipsGroupedByDateAsync(
-        DateTime? startDate = null, DateTime? endDate = null)
+        public async Task<List<AggregatedClipDto>> GetClipsGroupedByDatePaginatedAsync(
+        DateTime? startDate, DateTime? endDate, int page, int pageSize)
         {
-            List<BsonDocument> stages = new List<BsonDocument>();
+            List<BsonDocument> stages = new();
 
             var matchStage = BuildDateMatchStage(startDate, endDate);
-
             if (matchStage != null)
-            {
                 stages.Add(matchStage);
-            }
 
             stages.Add(BuildProjectStage());
             stages.Add(BuildInitialSortStage());
             stages.Add(BuildGroupStage());
             stages.Add(BuildCeilDurationStage());
             stages.Add(BuildFinalProjectStage());
+
+            List<BsonDocument> countStages = new List<BsonDocument>(stages)
+            {
+                new BsonDocument("$count", "totalCount")
+            };
+
+            var countResult = await _clipsMetadataCollection.Aggregate<BsonDocument>(countStages).FirstOrDefaultAsync();
+            int totalCount = countResult?["totalCount"].AsInt32 ?? 0;
+
+            if (!PaginationHelper.IsValidPage(page, totalCount, pageSize))
+                return [];
+
+            int skipPage = PaginationHelper.CalculatePageSkip(page, pageSize);
+
+            stages.Add(new BsonDocument("$skip", skipPage));
+            stages.Add(new BsonDocument("$limit", pageSize));
             stages.Add(BuildFinalSortStage());
 
             return await _clipsMetadataCollection
