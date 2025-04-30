@@ -1,10 +1,10 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Twitch.Shared.Controllers;
-using TwitchClipOrganizer.Dtos;
-using TwitchClipOrganizer.Repositories;
+using TwitchClipMetadataAggregator.Dtos;
+using TwitchClipMetadataAggregator.Repositories;
 
-namespace TwitchClipOrganizer.Controllers
+namespace TwitchClipMetadataAggregator.Controllers
 {
     public class AggregatedClipController(AggregatedClipRepository aggregatedClipRepository): TwitchControllerBase
     {

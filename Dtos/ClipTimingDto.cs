@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 using MongoDB.Bson.Serialization.Attributes;
 using Twitch.Shared.Utilities;
 
-namespace TwitchClipOrganizer.Dtos
+namespace TwitchClipMetadataAggregator.Dtos
 {
     public class ClipTimingDto
     {

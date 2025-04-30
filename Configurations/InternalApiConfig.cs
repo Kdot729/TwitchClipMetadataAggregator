@@ -1,4 +1,4 @@
-namespace TwitchClipOrganizer.Configurations
+namespace TwitchClipMetadataAggregator.Configurations
 {
     public class InternalApiConfig
     {

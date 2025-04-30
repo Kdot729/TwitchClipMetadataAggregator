@@ -1,7 +1,7 @@
 using Twitch.Shared.Dtos;
-using TwitchClipOrganizer.Models;
+using TwitchClipMetadataAggregator.Models;
 
-namespace TwitchClipOrganizer.Utilities
+namespace TwitchClipMetadataAggregator.Utilities
 {
     public static class ClipMetadataMapper
     {

@@ -1,6 +1,0 @@
-@TwitchClipOrganizer_HostAddress = http://localhost:5130
-
-GET {{TwitchClipOrganizer_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

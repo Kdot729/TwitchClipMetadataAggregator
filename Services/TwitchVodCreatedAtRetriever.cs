@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Options;
 using Twitch.Shared.Dtos;
 using Twitch.Shared.Services;
-using TwitchClipOrganizer.Configurations;
+using TwitchClipMetadataAggregator.Configurations;
 
-namespace TwitchClipOrganizer.Services
+namespace TwitchClipMetadataAggregator.Services
 {
     public class TwitchVodCreatedAtRetriever(IOptions<InternalApiConfig> internalApiConfig, TwitchDtoRetriever twitchDtoRetriever)
     {

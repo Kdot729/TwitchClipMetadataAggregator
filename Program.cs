@@ -2,13 +2,12 @@ using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
 using Twitch.Shared.Services;
 using Twitch.Shared.Utilities;
-using TwitchClipOrganizer.Configurations;
-using TwitchClipOrganizer.Models;
-using TwitchClipOrganizer.Repositories;
-using TwitchClipOrganizer.Services;
-using TwitchClipOrganizer.Services.TwitchClipOrganizer.Services;
+using TwitchClipMetadataAggregator.Configurations;
+using TwitchClipMetadataAggregator.Models;
+using TwitchClipMetadataAggregator.Repositories;
+using TwitchClipMetadataAggregator.Services;
 
-namespace TwitchClipOrganizer
+namespace TwitchClipMetadataAggregator
 {
     public class Program
     {

@@ -2,9 +2,9 @@ using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
-using TwitchClipOrganizer.Models;
+using TwitchClipMetadataAggregator.Models;
 
-namespace TwitchClipOrganizer.Repositories
+namespace TwitchClipMetadataAggregator.Repositories
 {
     public class ClipMetadataInsertion(MongoClientProvider mongoClientProvider, IOptions<MongoConfig> mongoConfig, DocumentExistenceChecker<ClipMetadataModel> documentExistenceChecker)
     {

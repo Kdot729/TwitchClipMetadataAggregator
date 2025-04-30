@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Twitch.Shared.Controllers;
-using TwitchClipOrganizer.Services.TwitchClipOrganizer.Services;
+using TwitchClipMetadataAggregator.Services;
 
-namespace TwitchClipOrganizer.Controllers
+namespace TwitchClipMetadataAggregator.Controllers
 {
     public class ClipMetadataController(ClipMetadataService clipMetadataService): TwitchControllerBase
     {

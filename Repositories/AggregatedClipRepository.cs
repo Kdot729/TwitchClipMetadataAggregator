@@ -4,10 +4,10 @@ using MongoDB.Driver;
 using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
 using Twitch.Shared.Utilities;
-using TwitchClipOrganizer.Dtos;
-using TwitchClipOrganizer.Models;
+using TwitchClipMetadataAggregator.Dtos;
+using TwitchClipMetadataAggregator.Models;
 
-namespace TwitchClipOrganizer.Repositories
+namespace TwitchClipMetadataAggregator.Repositories
 {
     public class AggregatedClipRepository(MongoClientProvider mongoClientProvider, IOptions<MongoConfig> mongoConfig)
     {

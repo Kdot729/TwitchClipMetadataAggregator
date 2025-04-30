@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 using MongoDB.Bson.Serialization.Attributes;
 using Twitch.Shared.Utilities.TypeConverter;
 
-namespace TwitchClipOrganizer.Models
+namespace TwitchClipMetadataAggregator.Models
 {
     public class ClipMetadataModel
     {
