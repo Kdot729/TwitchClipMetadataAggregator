@@ -1,8 +1,8 @@
 using System.Net;
 using Microsoft.Extensions.Options;
+using Twitch.Shared.Configurations;
 using Twitch.Shared.Dtos;
 using Twitch.Shared.Services;
-using TwitchClipMetadataAggregator.Configurations;
 
 namespace TwitchClipMetadataAggregator.Services
 {

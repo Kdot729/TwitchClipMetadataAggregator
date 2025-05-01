@@ -2,7 +2,6 @@ using Twitch.Shared.Configurations;
 using Twitch.Shared.Repositories;
 using Twitch.Shared.Services;
 using Twitch.Shared.Utilities;
-using TwitchClipMetadataAggregator.Configurations;
 using TwitchClipMetadataAggregator.Models;
 using TwitchClipMetadataAggregator.Repositories;
 using TwitchClipMetadataAggregator.Services;
