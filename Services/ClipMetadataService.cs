@@ -1,4 +1,5 @@
 using Twitch.Shared.Dtos;
+using Twitch.Shared.Services;
 using TwitchClipMetadataAggregator.Models;
 using TwitchClipMetadataAggregator.Repositories;
 using TwitchClipMetadataAggregator.Utilities;
