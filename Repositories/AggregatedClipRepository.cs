@@ -54,9 +54,9 @@ namespace TwitchClipMetadataAggregator.Repositories
 
             int skipPage = PaginationHelper.CalculatePageSkip(page, pageSize);
 
+            stages.Add(BuildFinalSortStage());
             stages.Add(new BsonDocument("$skip", skipPage));
             stages.Add(new BsonDocument("$limit", pageSize));
-            stages.Add(BuildFinalSortStage());
 
             return await _clipsMetadataCollection
                 .Aggregate<AggregatedClipDto>(stages)
