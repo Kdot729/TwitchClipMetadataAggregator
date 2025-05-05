@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Twitch.Shared.Dtos;
 using Twitch.Shared.Services;
 using TwitchClipMetadataAggregator.Models;
@@ -11,29 +12,55 @@ namespace TwitchClipMetadataAggregator.Services
     {
         public async Task<bool?> InsertClipMetadataForBroadcasterAsync(string broadcasterName)
         {
-            List<VodSegmentDto> vodSegmentDtos = await vodSegmentRetriever.GetVodSegmentsAsync(broadcasterName);
+            List<VodSegmentDto>? vodSegmentDtos = await vodSegmentRetriever.GetVodSegmentsAsync(broadcasterName);
 
-            if (vodSegmentDtos == null)
+            if (vodSegmentDtos is null)
                 return null;
 
-            bool anyInserted = false;
+            ConcurrentBag<bool> insertResults = new ConcurrentBag<bool>();
+            CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+            int errorFlag = 0;
 
-            foreach (VodSegmentDto vodSegment in vodSegmentDtos)
+            try
             {
-                VodCreatedAtDto createdAtDto = vodSegment.VideoId.HasValue
-                    ? await vodCreatedAtRetriever.GetVodCreatedAtAsync(vodSegment.VideoId.Value)
-                    : new VodCreatedAtDto { CreatedAt = null };
+                await Parallel.ForEachAsync(vodSegmentDtos, cancellationTokenSource.Token, async (vodSegment, token) =>
+                    {
+                        VodCreatedAtDto? vodCreatedAtDto = vodSegment.VideoId.HasValue
+                            ? await vodCreatedAtRetriever.GetVodCreatedAtAsync(vodSegment.VideoId.Value).ConfigureAwait(false)
+                            : new VodCreatedAtDto { CreatedAt = null };
 
-                if (createdAtDto == null)
-                    return null;
+                        if (vodCreatedAtDto is null)
+                        {
+                            Interlocked.Exchange(ref errorFlag, 1);
+                            cancellationTokenSource.Cancel();
+                            return;
+                        }
 
-                ClipMetadataModel model = ClipMetadataMapper.DtoToModel(vodSegment, createdAtDto);
+                        ClipMetadataModel clipMetadataModel = ClipMetadataMapper.DtoToModel(vodSegment, vodCreatedAtDto);
 
-                if (await clipMetadataInsertion.InsertClipMetadataAsync(model))
-                    anyInserted = true;
+                        if (await clipMetadataInsertion.InsertClipMetadataAsync(clipMetadataModel).ConfigureAwait(false))
+                        {
+                            insertResults.Add(true);
+                        }
+                    }
+                );
+            }
+            catch (OperationCanceledException) when (errorFlag == 1)
+            {
+
             }
 
-            return anyInserted;
+            if (errorFlag == 1)
+                return null;
+
+            bool anyInsertSucceeded = false;
+
+            if (insertResults != null)
+            {
+                anyInsertSucceeded = true;
+            }
+
+            return anyInsertSucceeded;
         }
     }
 }
